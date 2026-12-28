@@ -24,7 +24,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - `make_smallbody_fixture.py` started with a Swift lint comment and could not run.
 
-## [1.3.0] - Unreleased
+## [1.4.1] - 2026-11-24
+
+### Added
+- tvOS 16 is a declared platform, so tvOS apps can depend on Astral. No API or behaviour changes.
+
+## [1.4.0] - 2026-11-18
+
+### Added
+- Pure-Swift NAIF SPK (DE440) kernel reader, ΔT polynomials with opt-in UTC→TT conversion, `SmallBody` two-body
+  propagation, Moon libration, physical observing quantities and planetary magnitudes.
+- Rise, set, transit, azimuth and elevation of Mercury–Neptune, validated against JPL Horizons.
+- Solar eclipses 2023–2035 (NASA GSFC Besselian elements), lunar eclipses, and Mercury/Venus transits.
+
+### Fixed
+- Parsing of `''` seconds in degrees-minutes-seconds strings, Moon topocentric parallax, refraction for elevated
+  observers and the moonrise horizon dip.
+
+## [1.3.0] - 2026-11-15
 
 ### Added
 - Planetary ephemeris API (ported from the OrbitKit package), all public and `Sendable`:
@@ -59,7 +76,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   now do. `Package.resolved` no longer pins `airbnb/swift` and `swift-argument-parser`.
 - CI: the `macos-13` runner (no Xcode 16) is replaced by `macos-15`.
 
-## [Unreleased]
+## [1.2.0] - 2026-03-31
+
+### Fixed
+- The time factor in the lunar series was off by one Julian century.
+- `midnight()` did not roll over to the next day.
+- `rahukaalam()` computed each eighth of the day from the seconds component only.
+
+## [1.1.0] - 2026-03-06
 
 ### Added
 - Comprehensive documentation for all public APIs
@@ -72,6 +96,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ACKNOWLEDGMENTS.md crediting sources
 
 ### Changed
+- More accurate lunar and solar calculations (Meeus algorithms).
+- Tests migrated from XCTest to Swift Testing.
 - Made core types public (Observer, LocationInfo, etc.)
 - Updated README with correct API examples
 - Fixed typos in predefined location names (new_delhi, wellington)
@@ -83,7 +109,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Example code in README to match actual API
 - Typos in Observer.swift and Moon.swift
 
-## [1.0.0] - 2023-01-19
+## [1.0.0] - 2025-07-28
 
 ### Added
 - Solar calculations (sunrise, sunset, dawn, dusk, noon, midnight)
@@ -99,7 +125,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI/CD with GitHub Actions
 - Code coverage reporting
 
-[1.3.0]: https://github.com/xiangyu-sun/Astral/compare/v1.2.0...HEAD
-[Unreleased]: https://github.com/sunxiangyu/Astral/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/sunxiangyu/Astral/releases/tag/v1.0.0
-
+[1.5.0]: https://github.com/xiangyu-sun/Astral/compare/v1.4.1...v1.5.0
+[1.4.1]: https://github.com/xiangyu-sun/Astral/compare/v1.4.0...v1.4.1
+[1.4.0]: https://github.com/xiangyu-sun/Astral/compare/v1.3.0...v1.4.0
+[1.3.0]: https://github.com/xiangyu-sun/Astral/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/xiangyu-sun/Astral/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/xiangyu-sun/Astral/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/xiangyu-sun/Astral/releases/tag/v1.0.0

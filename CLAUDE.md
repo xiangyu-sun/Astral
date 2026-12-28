@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Astral is a Swift package for sun, moon, planet, eclipse and solar-term calculations, inspired by Python's Astral. Several of the
-author's apps and packages depend on it by version. Structure: `ARCHITECTURE.md`. Releasing to dependents: the `bump-dependents` skill.
+author's apps and packages depend on it by version. Its one dependency is `swift-numerics`. Structure: `ARCHITECTURE.md`. Releasing to dependents: the `bump-dependents` skill.
 
 ## Commands
 ```bash
@@ -13,6 +13,9 @@ ASTRAL_DEV_TOOLS=1 swift package plugin --allow-writing-to-package-directory for
 `airbnb/swift` (formatting) joins the package graph only when `ASTRAL_DEV_TOOLS` is set, so dependents never resolve it.
 
 Swift 6 language mode with strict concurrency; needs Xcode 16+. Platforms: macOS 10.13+, iOS 13+, watchOS 5+, tvOS 16+.
+
+Releases are annotated `vX.Y.Z` tags on `main`, each with a `CHANGELOG.md` entry; pushing the tag runs
+`.github/workflows/release.yml`.
 
 ## Accuracy rules
 - Never adjust a constant in `Ephemeris/Catalog` (JPL Table 1, Meeus ch. 47) or loosen a fixture tolerance to make a test pass: the

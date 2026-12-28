@@ -49,14 +49,14 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 ### Prerequisites
 
 - **Xcode 16.0+** or **Swift 6.0+**
-- **macOS 10.13+**, **iOS 13+**, or **watchOS 5+**
+- **macOS 10.13+**, **iOS 13+**, **watchOS 5+**, or **tvOS 16+**
 
 ### Building the Project
 
 ```bash
 # Clone your fork
-git clone https://github.com/YOUR_USERNAME/astral.git
-cd astral
+git clone https://github.com/YOUR_USERNAME/Astral.git
+cd Astral
 
 # Build the package
 swift build

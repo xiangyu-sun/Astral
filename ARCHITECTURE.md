@@ -199,10 +199,9 @@ Astral builds in Swift 6 language mode. Public value types (`Observer`, `Locatio
 
 ### Optimization Strategies
 
-1. **Caching**: Julian Day calculations are cached when possible
-2. **Iterative Refinement**: Transit calculations use Newton-Raphson method
-3. **Precomputed Tables**: Lunar series coefficients are precomputed
-4. **Minimal Dependencies**: Only essential mathematical functions are used
+1. **Iterative Refinement**: Transit calculations use Newton-Raphson method
+2. **Precomputed Tables**: Lunar series coefficients are precomputed
+3. **Minimal Dependencies**: Only essential mathematical functions are used
 
 ### Memory Usage
 
@@ -246,7 +245,7 @@ Astral builds in Swift 6 language mode. Public value types (`Observer`, `Locatio
 
 1. **Higher Precision**: Implement more accurate lunar algorithms (the `.series` Moon model is a first step for the ephemeris API)
 2. ~~**Planetary Positions**: Add support for other planets~~ (done: see Planetary Ephemeris)
-3. **Eclipse Calculations**: Solar and lunar eclipse predictions
+3. ~~**Eclipse Calculations**: Solar and lunar eclipse predictions~~ (done: see `Sources/Astral/Eclipse/`)
 4. **Time Zone Handling**: Improved timezone conversion utilities
 
 ### Performance Optimizations

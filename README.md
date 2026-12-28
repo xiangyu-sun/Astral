@@ -1,9 +1,9 @@
 # 🌞 Astral
 
-![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20macOS%20%7C%20watchOS-blue)  
+![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20macOS%20%7C%20watchOS%20%7C%20tvOS-blue)  
 ![Swift Version](https://img.shields.io/badge/swift-6.0%2B-orange)  
-![License](https://img.shields.io/github/license/sunxiangyu/astral)  
-![Build Status](https://img.shields.io/github/workflow/status/sunxiangyu/astral/CI/main)
+![License](https://img.shields.io/github/license/xiangyu-sun/Astral)  
+![Build Status](https://github.com/xiangyu-sun/Astral/actions/workflows/ci.yml/badge.svg?branch=main)
 
 **Astral** is a Swift library for calculating solar and lunar timings, including sunrise, sunset, twilight phases, moon phases, and more. It is designed for iOS and macOS applications that require astronomical data, such as weather apps, photography tools, home automation, and astrology-related applications.
 
@@ -15,16 +15,15 @@ This project is inspired by the original Python package: [Astral](https://sffjun
 
 - **Sun Calculations** 🌅  
   - Dawn, Sunrise, Solar Noon, Sunset, Dusk, Midnight  
-  - Daylight, Twilight, Golden Hour, Blue Hour  
   - Sun's Elevation, Azimuth, and Zenith  
 
 - **Moon Calculations** 🌙  
   - Moonrise, Moonset  
-  - Moon Azimuth, Zenith  
   - Moon Phase  
 
 - **Planetary Positions** 🪐  
   - Heliocentric positions of Mercury–Neptune, Earth and the Moon (JPL element tables, 1800–2050)  
+  - Dwarf planets Ceres, Eris, Haumea and Makemake (JPL SBDB osculating elements, two-body)  
   - Geocentric Moon from mean elements, periodic terms, or Astral's lunar series  
   - Moon phase geometry, body orientation (Earth rotation, tidal lock)  
   - Rise, set and transit of Mercury–Neptune, validated against JPL Horizons  
@@ -36,8 +35,10 @@ This project is inspired by the original Python package: [Astral](https://sffjun
   - Mercury and Venus transits (contacts I–IV)  
 
 - **Other Astronomical Calculations** 🔭  
-  - Time at a Specific Solar Elevation  
-  - Rahukaalam (Inauspicious Time per Indian Vedic Astrology)  
+  - Solar terms (the 24 terms of the Chinese calendar)  
+
+Golden hour, blue hour, daylight/night spans, time at a solar elevation, Rahukaalam and Moon azimuth/zenith are
+implemented and tested but are not public API yet.
 
 ---
 
@@ -49,7 +50,7 @@ Add **Astral** to your `Package.swift` dependencies:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/sunxiangyu/astral.git", from: "1.4.0")
+    .package(url: "https://github.com/xiangyu-sun/Astral.git", from: "1.5.0")
 ]
 ```
 
@@ -60,7 +61,7 @@ Or in **Xcode**:
 3. Enter the repository URL:  
 
    ```
-   https://github.com/sunxiangyu/astral.git
+   https://github.com/xiangyu-sun/Astral.git
    ```
 
 4. Choose a version and add it to your project.
@@ -162,6 +163,10 @@ let moonFromEarth = MoonEphemeris.geocentricPositionSeries(at: JulianDate(Date()
 | `.meanElements` | up to ~1.5° | up to ~1.4 % |
 | `.periodicTerms` (default) | up to ~0.1° | up to ~1.4 % |
 | `.series` | up to ~40″ | up to ~0.006 % |
+
+The dwarf planets are not in the default system. Add them with
+`SolarSystem(bodies: Catalog.allWithPluto + Catalog.dwarfPlanets)`; their accuracy falls off away from the elements'
+2026 epoch (see the [changelog](CHANGELOG.md)).
 
 `JulianDate` is also a bridge to the rest of Astral: `JulianDate(Date)`, `JulianDate(DateComponents)`, and
 `centuriesSinceJ2000`. Note that `MoonPhase` (a type) coexists with the existing `moonPhase(date:)` function, which
@@ -323,6 +328,7 @@ Astral is available under the **MIT License**. See the [`LICENSE`](LICENSE) file
 | macOS    | 10.13+         |
 | iOS      | 13.0+          |
 | watchOS  | 5.0+           |
+| tvOS     | 16.0+          |
 | Swift    | 6.0+ (Xcode 16+) |
 
 ---

@@ -33,7 +33,7 @@ jobs:
         if git describe --tags --abbrev=0 HEAD^ >/dev/null 2>&1; then
           PREVIOUS_TAG=$(git describe --tags --abbrev=0 HEAD^)
           echo "CHANGELOG<<EOF" >> $GITHUB_OUTPUT
-          git log --pretty=format:"- %s" $PREVIOUS_TAG..HEAD >> $GITHUB_OUTPUT
+          git log --pretty=tformat:"- %s" $PREVIOUS_TAG..HEAD >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
         else
           echo "CHANGELOG=Initial release" >> $GITHUB_OUTPUT
@@ -58,7 +58,7 @@ jobs:
           
           ```swift
           dependencies: [
-              .package(url: "https://github.com/your-username/Astral.git", from: "${{ steps.get_version.outputs.VERSION }}")
+              .package(url: "https://github.com/${{ github.repository }}.git", from: "${{ steps.get_version.outputs.VERSION }}")
           ]
           ```
         draft: false
