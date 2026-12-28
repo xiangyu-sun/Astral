@@ -1,0 +1,19 @@
+.claude/skills/bump-dependents/SKILL.md
+  s_e626dcf7d724f3::t_422020232de40f 19-24,62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "43cd6414c83dbf78e7411170d4192cfb2db3ef54",
+  "prompts": {},
+  "sessions": {
+    "s_e626dcf7d724f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "db8d23b3-dd57-42dd-8620-b7d2de1bcd82",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
