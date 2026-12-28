@@ -94,8 +94,8 @@ do {
 ### Getting Moon Phase
 
 ```swift
-let moonPhase = moonPhase(date: Date().components())
-print("Current Moon Phase: \(moonPhase) days")
+let age = moonPhase(date: Date().components())
+print("Current Moon Phase: \(age) days")
 ```
 
 ### Calculating Solar Position
@@ -110,8 +110,8 @@ print("Solar Azimuth: \(solarAzimuth)°")
 
 ```swift
 let londonObserver = Observer.london
-let sunrise = try sunrise(observer: londonObserver, date: Date().components())
-print("London sunrise: \(sunrise)")
+let londonSunrise = try sunrise(observer: londonObserver, date: Date().components())
+print("London sunrise: \(londonSunrise)")
 ```
 
 ### Twilight Calculations
@@ -187,7 +187,7 @@ let earth = try kernel.heliocentricEclipticPosition(of: .earth, at: JulianDate(D
 
 ```swift
 // Next solar eclipse, and what it looks like from an observer
-if let eclipse = BesselianElements.next(after: Date()),
+if let eclipse = SolarEclipseCatalog.next(after: Date()),
    let local = eclipse.localCircumstances(observer: Observer.barcelona) {
     print(local.type, local.maximum.date, local.magnitude, local.obscuration)
 }
