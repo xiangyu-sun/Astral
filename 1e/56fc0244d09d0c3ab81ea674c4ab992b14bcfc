@@ -1,0 +1,21 @@
+Examples/AdvancedFeatures.swift
+  s_e626dcf7d724f3::t_de5b0bb83cacad 6
+README.md
+  s_e626dcf7d724f3::t_4833c3a7a053d4 97-98,113-114,190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1e56fc0244d09d0c3ab81ea674c4ab992b14bcfc",
+  "prompts": {},
+  "sessions": {
+    "s_e626dcf7d724f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "db8d23b3-dd57-42dd-8620-b7d2de1bcd82",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Xiangyu  Sun <Xiangyu.sun@glovoapp.com>"
+    }
+  }
+}
