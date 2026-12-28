@@ -16,7 +16,12 @@ Prints levels (L1 = depends directly; higher = further downstream), library vs a
 (shows the tag convention: `v1.2.3` vs `1.2.3`, or none), dirty state, each declared requirement and the pinned version.
 Also `git fetch --tags` in each repo: local clones are often behind (CAC was 10 commits behind).
 Confirm the root package's new tag is on the remote: `git ls-remote --tags <url> refs/tags/<tag>`.
-Repos that never appear in the output do not depend on it: leave them alone.
+A run scans one root and follows the chain only through repos directly inside it, and some dependents live
+elsewhere: `~/24Jieqi` and `~/AstralTV` reach Astral only through OrbitKit. So run the script for the package on the
+default root, then again for each library it found on `~/Documents` and `~` (e.g. `dependents.py OrbitKit ~`; `L0`
+means the named package is not in that root), and merge the levels by hand (OrbitKit goes before those two apps).
+OrbitKit has two clones, `~/Documents/GitHub/OrbitKit` and `~/Documents/OrbitKit`: release once, then pull the other.
+Repos that appear in none of the runs do not depend on it: leave them alone.
 
 ## 2. Bump level by level
 Levels are sequential (a level needs the previous level's tags on the remote), repos inside one level are parallel.
@@ -54,7 +59,7 @@ Levels are sequential (a level needs the previous level's tags on the remote), r
 6. Commit and push (no tag) to the app's branch.
 
 ## 3. Finish
-Re-run `dependents.py`: every pin should equal the new versions. Report a table: repo, new version, dependency
+Repeat the same `dependents.py` runs: every pin should equal the new versions. Report a table: repo, new version, dependency
 versions resolved, tests, push result, and anything skipped (platform builds, snapshot tests, dirty files left alone).
 Treat subagent reports as claims: spot-check the remote tags and the final script output.
 
