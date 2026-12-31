@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Astral is a Swift package for sun, moon, planet, eclipse and solar-term calculations, inspired by Python's Astral. Several of the
-author's apps and packages depend on it by version. Its one dependency is `swift-numerics`. Structure: `ARCHITECTURE.md`. Releasing to dependents: the `bump-dependents` skill.
+author's apps and packages depend on it by version. Its one dependency is `swift-numerics`. Structure: `ARCHITECTURE.md`. Releasing to dependents: the personal `bump-dependents` skill (`~/.claude/skills`).
 
 ## Commands
 ```bash
